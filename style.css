@@ -283,3 +283,13 @@ footer {
     .cta-form { flex-direction: column; }
     .mockup-grid { grid-template-columns: 1fr; }
 }
+/* Pricing Section */
+.pricing {
+    max-width: 1100px;
+    margin: 0 auto 6rem auto;
+    padding: 0 1.5rem;
+}
+
+.pricing .feature-card p {
+    margin-bottom: 0.6rem;
+}
