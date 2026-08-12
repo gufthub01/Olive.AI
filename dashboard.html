@@ -45,6 +45,42 @@
             text-align: center;
             margin: 1.5rem 0;
         }
+      .chat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+}
+.chat-box {
+    height: 180px;
+    overflow-y: auto;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0.8rem;
+    margin: 1rem 0;
+    background: rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.msg {
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    max-width: 80%;
+}
+.msg.ai {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--primary-accent);
+    align-self: flex-start;
+}
+.msg.user {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    align-self: flex-end;
+}
+      
     </style>
 </head>
 <body>
@@ -77,6 +113,21 @@
                     <button onclick="this.parentElement.remove()" style="background:none; border:none; color:#ff5f56; cursor:pointer;">✕</button>
                 </li>
             </ul>
+          <!-- AI Chatbot Section -->
+<div class="dash-card chat-card" style="grid-column: 1 / -1;">
+    <h3>🤖 Chat with Olive AI</h3>
+    <p style="font-size: 0.85rem; color: var(--text-muted);">Ask for study tips, daily planning, or focus advice.</p>
+    
+    <div class="chat-box" id="chatBox">
+        <div class="msg ai">Hello! I am Olive AI. How can I help you stay focused today?</div>
+    </div>
+
+    <form id="chatForm" style="display: flex; gap: 0.5rem;">
+        <input type="text" id="chatInput" placeholder="Ask Olive AI something..." required style="flex: 1; padding: 0.7rem; border-radius: 8px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.05); color: #fff;">
+        <button type="submit" class="cta-btn" style="padding: 0.7rem 1.2rem;">Send</button>
+    </form>
+</div>
+          
         </div>
 
         <!-- Right Column: Focus Timer -->
@@ -154,6 +205,42 @@
             updateDisplay();
             startBtn.textContent = 'Start Focus';
         });
+      // Smart AI Assistant Responses
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatBox = document.getElementById('chatBox');
+
+const aiResponses = [
+    "That sounds like a great plan! Focus on one small step first.",
+    "Try using the 25-minute timer above to work without distractions.",
+    "Remember to drink water and take a quick 5-minute break soon!",
+    "I'm here to support your productivity. You've got this!"
+];
+
+chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const query = chatInput.value.trim();
+    if(query) {
+        // User Message
+        const userMsg = document.createElement('div');
+        userMsg.className = 'msg user';
+        userMsg.textContent = query;
+        chatBox.appendChild(userMsg);
+        chatInput.value = '';
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        // Simulated AI Response
+        setTimeout(() => {
+            const aiMsg = document.createElement('div');
+            aiMsg.className = 'msg ai';
+            const randomReply = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+            aiMsg.textContent = randomReply;
+            chatBox.appendChild(aiMsg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }, 800);
+    }
+});
+      
     </script>
 </body>
 </html>
